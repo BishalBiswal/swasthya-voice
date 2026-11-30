@@ -1,0 +1,12 @@
+services:
+  swasthya-voice:
+    build: .
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      PORT: "${PORT:-3000}"
+      SARVAM_API_KEY: "${SARVAM_API_KEY:-}"
+      SARVAM_STT_MODEL: "${SARVAM_STT_MODEL:-saaras:v4}"
+      SARVAM_TRANSLATE_MODEL: "${SARVAM_TRANSLATE_MODEL:-mayura:v1}"
+      MAX_AUDIO_MB: "${MAX_AUDIO_MB:-15}"
+    restart: unless-stopped
